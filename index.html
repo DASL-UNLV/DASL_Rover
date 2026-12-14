@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build documentation, a bill of materials, and CAD for the DASL cable-laying rover.">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Cable-laying rover | DASL</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="layout" id="overview">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="DASL rover overview">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span><strong>DASL</strong><small>Rover documentation</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Project sections">
+        <a href="#overview" aria-current="location"><span class="nav-icon" aria-hidden="true">⊞</span> Overview</a>
+        <a href="#bom"><span class="nav-icon" aria-hidden="true">▤</span> Bill of materials</a>
+        <a href="#cad"><span class="nav-icon" aria-hidden="true">◇</span> CAD files</a>
+        <a href="#build"><span class="nav-icon" aria-hidden="true">▱</span> Build guide</a>
+        <div class="chapter-links">
+          <a href="#frame">Frame and body</a>
+          <a href="#rockers">Rocker arms</a>
+          <a href="#cnc">CNC setup</a>
+          <a href="#yoke-base">Yoke base</a>
+          <a href="#yoke-leg">Yoke leg</a>
+          <a href="#side-plate">Rocker side plate</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main id="main">
+      <div class="topbar">
+        <div class="topbar-inner">
+          <span>DASL projects <span class="breadcrumb-divider" aria-hidden="true">/</span> <strong>Cable-laying rover</strong></span>
+          <a class="mobile-guide" href="#build">Guide chapters</a>
+          <a href="docs/cable-laying-rover-building-tutorial.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="content">
+        <section aria-labelledby="overview-heading">
+          <div class="hero">
+            <div class="hero-copy">
+              <h1 id="overview-heading">Cable-laying <br>rover</h1>
+              <p>Follow the prototype build from the aluminum frame to the machined rocker plates. Explore the parts list, CAD models, and illustrated steps.</p>
+              <div class="actions">
+                <a class="button button-primary" href="#build">Start building <span aria-hidden="true">↘</span></a>
+                <a class="button button-quiet" href="#bom">View the BOM</a>
+              </div>
+            </div>
+            <figure class="hero-photo">
+              <img src="assets/rover-chassis.jpg" alt="Aluminum rover chassis with clear acrylic body panels and wiring, photographed during assembly" width="950" height="714" fetchpriority="high">
+              <figcaption>Rover chassis with rocker arm mounted</figcaption>
+            </figure>
+          </div>
+
+          <div class="resources">
+            <h2>Project resources</h2>
+            <div class="resource-grid">
+              <a class="resource-card" href="#bom">
+                <span class="resource-icon resource-bom" aria-hidden="true">▤</span>
+                <h3>Bill of materials <span aria-hidden="true">↗</span></h3>
+                <p>Hardware, electronics, and machined parts.</p>
+              </a>
+              <a class="resource-card" href="#cad">
+                <span class="resource-icon resource-cad" aria-hidden="true">◇</span>
+                <h3>CAD files <span aria-hidden="true">↗</span></h3>
+                <p>Rover assembly, part models, and cable spool files.</p>
+              </a>
+              <a class="resource-card" href="#build">
+                <span class="resource-icon resource-build" aria-hidden="true">▱</span>
+                <h3>Build guide <span aria-hidden="true">↗</span></h3>
+                <p>Step-by-step assembly photos and CNC toolpaths.</p>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section" id="bom" aria-labelledby="bom-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="bom-heading">Bill of materials</h2>
+              <p>Hardware, electronics, and CNC parts from tutorial pages 1 and 6.</p>
+            </div>
+            <a class="button button-quiet" href="bom/rover-bom.csv" download>Download CSV <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="table-card">
+            <div class="bom-toolbar" id="bom-toolbar" hidden>
+              <label>
+                Category
+                <select id="bom-category"><option value="">All categories</option></select>
+              </label>
+              <label>
+                Search parts
+                <input type="search" id="bom-search" placeholder="e.g. extrusion">
+              </label>
+            </div>
+            <p class="bom-status" id="bom-status" role="status"></p>
+            <noscript><p class="bom-status">Use the CSV download above to view the parts list.</p></noscript>
+            <div class="table-scroll" id="bom-table" role="region" aria-label="Bill of materials table" tabindex="0" hidden>
+              <table>
+                <thead><tr><th scope="col">Part</th><th scope="col">Specification</th><th scope="col">Category</th><th scope="col" class="qty">Qty</th></tr></thead>
+                <tbody id="bom-rows"></tbody>
+              </table>
+            </div>
+          </div>
+          <details class="cut-list">
+            <summary>Extrusion cut list <span>Tutorial, p. 2</span></summary>
+            <p>The BOM and cut list in the tutorial differ. Check the intended lengths and quantities against your CAD revision before ordering or cutting.</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th scope="col">Length (cm)</th><th scope="col" class="qty">Qty</th></tr></thead>
+                <tbody>
+                  <tr><td>12</td><td class="qty">1</td></tr>
+                  <tr><td>56</td><td class="qty">4</td></tr>
+                  <tr><td>24</td><td class="qty">2</td></tr>
+                  <tr><td>80</td><td class="qty">2</td></tr>
+                  <tr><td>60.96</td><td class="qty">2</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p class="section-note">The tutorial’s 3D-printed parts table is blank. Available spool print files are listed under <a href="#cad">CAD files</a>.</p>
+        </section>
+
+        <section class="detail-section" id="cad" aria-labelledby="cad-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="cad-heading">CAD files</h2>
+              <p>Download CAD for the rover, wheel carrier, and cable spool.</p>
+            </div>
+          </div>
+          <ul class="file-list">
+            <li><span class="file-format">STEP</span><div><h3>Rover assembly</h3><p>Full rover assembly for CAD import.</p></div><a href="cad/rover/lunar-rover-assembly.step" download aria-label="Download rover assembly STEP">Download <span aria-hidden="true">↓</span></a></li>
+            <li><span class="file-format">ZIP</span><div><h3>Rover component models</h3><p>Individual STEP models, including stock, hardware, and acrylic panels.</p></div><a href="cad/rover/rover-parts.zip" download aria-label="Download rover component models ZIP">Download <span aria-hidden="true">↓</span></a></li>
+            <li><span class="file-format">STEP</span><div><h3>Wheel carrier yoke base</h3><p>Machined wheel carrier component.</p></div><a href="cad/rover/wheel-carrier-yoke-base.step" download aria-label="Download wheel carrier yoke base STEP">Download <span aria-hidden="true">↓</span></a></li>
+            <li><span class="file-format">STEP</span><div><h3>Wheel carrier yoke leg</h3><p>Machined wheel carrier component.</p></div><a href="cad/rover/wheel-carrier-yoke-leg.step" download aria-label="Download wheel carrier yoke leg STEP">Download <span aria-hidden="true">↓</span></a></li>
+            <li><span class="file-format">STEP</span><div><h3>Cable spool assembly</h3><p>Version 5 spool assembly for CAD import.</p></div><a href="cad/spool/cable-spool-assembly.step" download aria-label="Download cable spool assembly STEP">Download <span aria-hidden="true">↓</span></a></li>
+            <li><span class="file-format">ZIP</span><div><h3>Cable spool print files</h3><p>Version 5 STL files and the accompanying print notes.</p></div><a href="cad/spool/cable-spool-v5-print-stls.zip" download aria-label="Download cable spool print files ZIP">Download <span aria-hidden="true">↓</span></a></li>
+          </ul>
+          <p class="section-note">The tutorial also references laser-cut SVGs. The component archive contains acrylic panel models in STEP format.</p>
+        </section>
+
+        <section class="detail-section" id="build" aria-labelledby="build-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="build-heading">Build guide</h2>
+              <p>Select a photo or diagram to see it full size.</p>
+            </div>
+          </div>
+          <nav class="chapter-index" aria-label="Build guide chapters">
+            <a href="#frame">Frame and body</a>
+            <a href="#rockers">Rocker arms</a>
+            <a href="#cnc">CNC setup</a>
+            <a href="#yoke-base">Yoke base</a>
+            <a href="#yoke-leg">Yoke leg</a>
+            <a href="#side-plate">Rocker side plate</a>
+          </nav>
+
+          <section class="chapter" id="frame" aria-labelledby="frame-heading">
+            <h3 id="frame-heading">Frame and acrylic body</h3>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>1. Cut the extrusions</h4>
+                <p>Prepare the 2525 aluminum profiles in the lengths and quantities shown. The <a href="#bom">bill of materials</a> gives different lengths and counts for some profiles. Confirm the dimensions against your CAD revision before cutting.</p>
+              </div>
+              <div class="illustrations">
+                <div class="table-scroll">
+                  <table>
+                    <thead><tr><th scope="col">Length (cm)</th><th scope="col" class="qty">Qty</th></tr></thead>
+                    <tbody>
+                      <tr><td>12</td><td class="qty">1</td></tr>
+                      <tr><td>56</td><td class="qty">4</td></tr>
+                      <tr><td>24</td><td class="qty">2</td></tr>
+                      <tr><td>80</td><td class="qty">2</td></tr>
+                      <tr><td>60.96</td><td class="qty">2</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>2. Assemble the frame</h4>
+                <p>Use two 60.96 cm extrusions and three 56 cm extrusions. Join them with brackets, M5 socket head screws, and T-nuts.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 0.7497143" href="assets/guide/frame-corners.webp" aria-label="Enlarge image — Corner brackets on the outer frame">
+                    <img loading="lazy" decoding="async" src="assets/guide/frame-corners.webp" width="1312" height="1750" alt="Corner brackets on the outer frame">
+                  </a>
+                  <figcaption>Corner brackets on the outer frame</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 0.7497143" href="assets/guide/frame-crossbar.webp" aria-label="Enlarge image — Frame with the center crossbar installed">
+                    <img loading="lazy" decoding="async" src="assets/guide/frame-crossbar.webp" width="1312" height="1750" alt="Frame with the center crossbar installed">
+                  </a>
+                  <figcaption>Frame with the center crossbar installed</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>3. Cut the body panels</h4>
+                <p>Use the rover body SVG to laser-cut the acrylic panels. The <a href="#cad">CAD collection</a> includes STEP models of the panels. The original SVG is absent from the tutorial.</p>
+                <h4>4. Join the panels</h4>
+                <p>Drill the mounting holes. Connect the panels with hinges, M5 flat-head screws, and nuts to form a rectangular enclosure.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 0.7497143" href="assets/guide/panel-hinge.webp" aria-label="Enlarge image — Hinge joining two acrylic panels">
+                    <img loading="lazy" decoding="async" src="assets/guide/panel-hinge.webp" width="1312" height="1750" alt="Hinge joining two acrylic panels">
+                  </a>
+                  <figcaption>Hinge joining two acrylic panels</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 0.7497143" href="assets/guide/panel-fit.webp" aria-label="Enlarge image — Fitting a panel along the frame">
+                    <img loading="lazy" decoding="async" src="assets/guide/panel-fit.webp" width="1312" height="1750" alt="Fitting a panel along the frame">
+                  </a>
+                  <figcaption>Fitting a panel along the frame</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>5. Attach the enclosure</h4>
+                <p>Cut an additional acrylic plate. Use it with brackets to fasten the acrylic body to the aluminum frame.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.3328256" href="assets/guide/body-plate.webp" aria-label="Enlarge image — Attachment plate at the bottom of the enclosure">
+                    <img loading="lazy" decoding="async" src="assets/guide/body-plate.webp" width="1750" height="1313" alt="Attachment plate at the bottom of the enclosure">
+                  </a>
+                  <figcaption>Attachment plate at the bottom of the enclosure</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.3328256" href="assets/guide/body-brackets.webp" aria-label="Enlarge image — Brackets along the frame rail">
+                    <img loading="lazy" decoding="async" src="assets/guide/body-brackets.webp" width="1750" height="1313" alt="Brackets along the frame rail">
+                  </a>
+                  <figcaption>Brackets along the frame rail</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <section class="chapter" id="rockers" aria-labelledby="rockers-heading">
+            <h3 id="rockers-heading">Rocker arms and center bearing</h3>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>6. Build both rocker arms</h4>
+                <p>Join the two flange bearing units with the 3D-printed connector. The prototype uses this connector until an aluminum version is available.</p>
+                <p>Cut two 100 mm aluminum pieces and use them to secure the bearing assembly to a 60.96 cm extrusion. Make two identical assemblies, one for each side.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 0.4843243" href="assets/guide/rocker-bearing.webp" aria-label="Enlarge image — Flange bearing assembly beside the rocker rail">
+                    <img loading="lazy" decoding="async" src="assets/guide/rocker-bearing.webp" width="448" height="925" alt="Flange bearing assembly beside the rocker rail">
+                  </a>
+                  <figcaption>Flange bearing assembly beside the rocker rail</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>7. Mount the rocker arms</h4>
+                <p>Attach each rocker assembly to the main body with brackets. Secure the joints with M5 and M4 screws, T-nuts, and nuts.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 0.7497143" href="assets/guide/rocker-bracket.webp" aria-label="Enlarge image — Bracket beneath the frame rail">
+                    <img loading="lazy" decoding="async" src="assets/guide/rocker-bracket.webp" width="1312" height="1750" alt="Bracket beneath the frame rail">
+                  </a>
+                  <figcaption>Bracket beneath the frame rail</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.3328256" href="assets/guide/rocker-plate.webp" aria-label="Enlarge image — Bearing plate attached to the main body">
+                    <img loading="lazy" decoding="async" src="assets/guide/rocker-plate.webp" width="1750" height="1313" alt="Bearing plate attached to the main body">
+                  </a>
+                  <figcaption>Bearing plate attached to the main body</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>8. Add the upright supports</h4>
+                <p>Fasten a 24 cm aluminum extrusion to each rocker arm with brackets, M5 socket head screws, and T-nuts.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.3328256" href="assets/guide/rocker-upright.webp" aria-label="Enlarge image — Upright support on the rocker arm">
+                    <img loading="lazy" decoding="async" src="assets/guide/rocker-upright.webp" width="1750" height="1313" alt="Upright support on the rocker arm">
+                  </a>
+                  <figcaption>Upright support on the rocker arm</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>9. Install the wheel mounting plates</h4>
+                <p>Bolt the wheel mounting plate securely to the end of the rocker arm frame before mounting the wheel.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 0.7497143" href="assets/guide/wheel-plates.webp" aria-label="Enlarge image — Wheel mounting plates at the ends of the rail">
+                    <img loading="lazy" decoding="async" src="assets/guide/wheel-plates.webp" width="1312" height="1750" alt="Wheel mounting plates at the ends of the rail">
+                  </a>
+                  <figcaption>Wheel mounting plates at the ends of the rail</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>10. Fit the center bearing</h4>
+                <p>Mount the two-bolt flange bearing unit in the center of the main frame. Cut an aluminum rod to 16 cm, insert it into the bearing, and secure it. Use a shaft collar to attach the 56 cm upper extrusion to the top of the rod.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.3328256" href="assets/guide/center-bearing.webp" aria-label="Enlarge image — Center bearing, vertical rod, and upper extrusion">
+                    <img loading="lazy" decoding="async" src="assets/guide/center-bearing.webp" width="1750" height="1313" alt="Center bearing, vertical rod, and upper extrusion">
+                  </a>
+                  <figcaption>Center bearing, vertical rod, and upper extrusion</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <section class="chapter" id="cnc" aria-labelledby="cnc-heading">
+            <h3 id="cnc-heading">CNC stock and Tormach setup</h3>
+            <div class="stock-table table-scroll" role="region" aria-label="CNC stock and tools" tabindex="0">
+              <table>
+                <thead><tr><th scope="col">CNC part</th><th scope="col">Qty</th><th scope="col">6061 aluminum stock</th><th scope="col">Tools</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><a href="#side-plate">Rocker side plate</a></th><td>2</td><td>12 in long × 8 in wide × 0.25 in thick</td><td>Face mill, ¼ in and ⅛ in flat end mills</td></tr>
+                  <tr><th scope="row"><a href="#yoke-leg">Wheel carrier yoke leg</a></th><td>8</td><td>12 in long × 8 in wide × 0.25 in thick</td><td>¼ in and ⅛ in flat end mills</td></tr>
+                  <tr><th scope="row"><a href="#yoke-base">Wheel carrier yoke base</a></th><td>4</td><td>380 mm wide × 305 mm long × 0.25 in thick</td><td>Face mill, ¼ in spot drill, ⅛ in and ¼ in flat end mills, 3.5 mm and 6.0 mm drills</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Match the tool offsets</h4>
+                <p>Remove the vise from the Tormach. Measure the tool offsets and check that the Fusion tool library and the PathPilot offsets menu both reflect those measurements.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.3328256" href="assets/guide/pathpilot-offsets.webp" aria-label="Enlarge image — Tool offsets in PathPilot">
+                    <img loading="lazy" decoding="async" src="assets/guide/pathpilot-offsets.webp" width="1750" height="1313" alt="Tool offsets in PathPilot">
+                  </a>
+                  <figcaption>Tool offsets in PathPilot</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.5407821" href="assets/guide/fusion-tool.webp" aria-label="Enlarge image — Tool dimensions in the Fusion library">
+                    <img loading="lazy" decoding="async" src="assets/guide/fusion-tool.webp" width="1379" height="895" alt="Tool dimensions in the Fusion library">
+                  </a>
+                  <figcaption>Tool dimensions in the Fusion library</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Set the work offset</h4>
+                <p>Use the Tormach digital probe and the Work Offset page. The tutorial identifies T99 as the probe offset.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.3328256" href="assets/guide/probe-offset.webp" aria-label="Enlarge image — Probe and work offset controls in PathPilot">
+                    <img loading="lazy" decoding="async" src="assets/guide/probe-offset.webp" width="1750" height="1313" alt="Probe and work offset controls in PathPilot">
+                  </a>
+                  <figcaption>Probe and work offset controls in PathPilot</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Allow room for the clamps</h4>
+                <p>Account for the dimensions and positions of the fastening arms when setting the part offset from the stock origin.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.3328256" href="assets/guide/stock-clamps.webp" aria-label="Enlarge image — Fastening arms holding the stock">
+                    <img loading="lazy" decoding="async" src="assets/guide/stock-clamps.webp" width="1750" height="1313" alt="Fastening arms holding the stock">
+                  </a>
+                  <figcaption>Fastening arms holding the stock</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.3641756" href="assets/guide/stock-clearance.webp" aria-label="Enlarge image — Toolpath position relative to the edge of the stock">
+                    <img loading="lazy" decoding="async" src="assets/guide/stock-clearance.webp" width="1150" height="843" alt="Toolpath position relative to the edge of the stock">
+                  </a>
+                  <figcaption>Toolpath position relative to the edge of the stock</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Check the tool number</h4>
+                <p>Match the tool in the G-code with the tool in the PathPilot offsets table. Enter the corresponding tool number on the PathPilot home page.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 3.0229008" href="assets/guide/tool-call.webp" aria-label="Enlarge image — Tool call in the posted G-code">
+                    <img loading="lazy" decoding="async" src="assets/guide/tool-call.webp" width="396" height="131" alt="Tool call in the posted G-code">
+                  </a>
+                  <figcaption>Tool call in the posted G-code</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 0.8723748" href="assets/guide/tool-numbers.webp" aria-label="Enlarge image — Tool numbers and offsets in PathPilot">
+                    <img loading="lazy" decoding="async" src="assets/guide/tool-numbers.webp" width="1080" height="1238" alt="Tool numbers and offsets in PathPilot">
+                  </a>
+                  <figcaption>Tool numbers and offsets in PathPilot</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Probe the origin and check travel</h4>
+                <p>Fasten the stock, probe the origin, and load the G-code. Check that the machining moves stay within the table travel limits.</p>
+                <h4>Finish the parts</h4>
+                <p>After machining, cut through the holding tabs with a band saw and file the remaining material smooth.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.3328256" href="assets/guide/pathpilot-travel.webp" aria-label="Enlarge image — Toolpath preview and travel limits">
+                    <img loading="lazy" decoding="async" src="assets/guide/pathpilot-travel.webp" width="1750" height="1313" alt="Toolpath preview and travel limits">
+                  </a>
+                  <figcaption>Toolpath preview and travel limits</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 0.7497143" href="assets/guide/machined-stock.webp" aria-label="Enlarge image — Machined parts held in the stock">
+                    <img loading="lazy" decoding="async" src="assets/guide/machined-stock.webp" width="1312" height="1750" alt="Machined parts held in the stock">
+                  </a>
+                  <figcaption>Machined parts held in the stock</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <section class="chapter" id="yoke-base" aria-labelledby="yoke-base-heading">
+            <h3 id="yoke-base-heading">Wheel carrier yoke base</h3>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Set the Fusion origin and boundary</h4>
+                <p>Place the work origin at the top left corner of the stock. In the Design workspace, sketch a rectangle around the part. Use this boundary for all toolpaths to avoid collisions and keep travel within the Tormach limits when cutting multiple parts together.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 2.0000000" href="assets/guide/base-origin.webp" aria-label="Enlarge image — Yoke base positioned on the stock">
+                    <img loading="lazy" decoding="async" src="assets/guide/base-origin.webp" width="1600" height="800" alt="Yoke base positioned on the stock">
+                  </a>
+                  <figcaption>Yoke base positioned on the stock</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.6199214" href="assets/guide/base-sketch.webp" aria-label="Enlarge image — Rectangular sketch around the part">
+                    <img loading="lazy" decoding="async" src="assets/guide/base-sketch.webp" width="1236" height="763" alt="Rectangular sketch around the part">
+                  </a>
+                  <figcaption>Rectangular sketch around the part</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Face and rough the stock</h4>
+                <p>Create a facing toolpath with a ½ in face mill. For adaptive clearing, use a ¼ in four-flute flat end mill. Limit the cut to the sketched rectangle and clear the material around the outer profile of each base.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.8240621" href="assets/guide/base-facing.webp" aria-label="Enlarge image — Facing setup for two bases">
+                    <img loading="lazy" decoding="async" src="assets/guide/base-facing.webp" width="1410" height="773" alt="Facing setup for two bases">
+                  </a>
+                  <figcaption>Facing setup for two bases</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.9684814" href="assets/guide/base-adaptive.webp" aria-label="Enlarge image — Adaptive clearing boundary in Fusion">
+                    <img loading="lazy" decoding="async" src="assets/guide/base-adaptive.webp" width="1374" height="698" alt="Adaptive clearing boundary in Fusion">
+                  </a>
+                  <figcaption>Adaptive clearing boundary in Fusion</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Contour and spot-drill</h4>
+                <p>Use a ¼ in four-flute flat end mill to contour the outer edges to the desired offset within the rectangle. Add tabs to keep the parts stable during the remaining operations. Spot-drill the holes with a ¼ in, 90° four-flute spot drill.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.8576826" href="assets/guide/base-contour.webp" aria-label="Enlarge image — Outer contour and tab locations">
+                    <img loading="lazy" decoding="async" src="assets/guide/base-contour.webp" width="1475" height="794" alt="Outer contour and tab locations">
+                  </a>
+                  <figcaption>Outer contour and tab locations</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.4299176" href="assets/guide/base-spot-drill.webp" aria-label="Enlarge image — Spot-drilling simulation">
+                    <img loading="lazy" decoding="async" src="assets/guide/base-spot-drill.webp" width="1214" height="849" alt="Spot-drilling simulation">
+                  </a>
+                  <figcaption>Spot-drilling simulation</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Review the drilling operations</h4>
+                <p>The tutorial labels both operations “3.5 mm deep drilling.” It marks the first for verification and the second for an update. Confirm both operations in the CAM file before machining.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.6472643" href="assets/guide/base-drill-first.webp" aria-label="Enlarge image — First drilling toolpath · verify">
+                    <img loading="lazy" decoding="async" src="assets/guide/base-drill-first.webp" width="1415" height="859" alt="First drilling toolpath · verify">
+                  </a>
+                  <figcaption>First drilling toolpath · verify</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.2587800" href="assets/guide/base-drill-second.webp" aria-label="Enlarge image — Second drilling toolpath · update">
+                    <img loading="lazy" decoding="async" src="assets/guide/base-drill-second.webp" width="681" height="541" alt="Second drilling toolpath · update">
+                  </a>
+                  <figcaption>Second drilling toolpath · update</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Bore and post-process</h4>
+                <p>Use a ¼ in four-flute flat end mill for the axle through-hole and a ⅛ in four-flute flat end mill for the counterbores.</p>
+                <p>Simulate all toolpaths and check for errors. Select the Tormach PathPilot post processor and save the output to the intended USB drive.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 2.3558394" href="assets/guide/base-boring.webp" aria-label="Enlarge image — Simulated bores and counterbores on the bases">
+                    <img loading="lazy" decoding="async" src="assets/guide/base-boring.webp" width="1291" height="548" alt="Simulated bores and counterbores on the bases">
+                  </a>
+                  <figcaption>Simulated bores and counterbores on the bases</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <section class="chapter" id="yoke-leg" aria-labelledby="yoke-leg-heading">
+            <h3 id="yoke-leg-heading">Wheel carrier yoke leg</h3>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Position the legs and bore the axle holes</h4>
+                <p>In Fusion, set the origin at the top left of the stock to conserve material. Use a ¼ in four-flute flat end mill to bore the wheel axle through-hole.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.7126437" href="assets/guide/leg-layout.webp" aria-label="Enlarge image — Yoke legs arranged on the stock">
+                    <img loading="lazy" decoding="async" src="assets/guide/leg-layout.webp" width="1192" height="696" alt="Yoke legs arranged on the stock">
+                  </a>
+                  <figcaption>Yoke legs arranged on the stock</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.9255875" href="assets/guide/leg-bore.webp" aria-label="Enlarge image — Wheel axle bore toolpath">
+                    <img loading="lazy" decoding="async" src="assets/guide/leg-bore.webp" width="1475" height="766" alt="Wheel axle bore toolpath">
+                  </a>
+                  <figcaption>Wheel axle bore toolpath</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Contour the legs</h4>
+                <p>Use a ⅛ in four-flute flat end mill for the outer contour. Add tabs to keep each leg stable.</p>
+                <p>Simulate all toolpaths and check for errors. Select the Tormach PathPilot post processor and save the output to the intended USB drive.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.7908654" href="assets/guide/leg-contour.webp" aria-label="Enlarge image — Contour toolpath around a yoke leg">
+                    <img loading="lazy" decoding="async" src="assets/guide/leg-contour.webp" width="745" height="416" alt="Contour toolpath around a yoke leg">
+                  </a>
+                  <figcaption>Contour toolpath around a yoke leg</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Remove tabs and tap the holes</h4>
+                <p>Cut the tabs with a band saw and file them down. Use the 3D-printed hole guide to locate the through-holes for tapping. Start each guide hole with a spot drill, drill through with a 2.5 mm bit on a drill press, then use a 3 mm tap with cutting fluid.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 0.7497143" href="assets/guide/leg-machining.webp" aria-label="Enlarge image — Yoke legs after milling">
+                    <img loading="lazy" decoding="async" src="assets/guide/leg-machining.webp" width="1312" height="1750" alt="Yoke legs after milling">
+                  </a>
+                  <figcaption>Yoke legs after milling</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <section class="chapter" id="side-plate" aria-labelledby="side-plate-heading">
+            <h3 id="side-plate-heading">Rocker side plate</h3>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Set the origin and secure the stock</h4>
+                <p>In Fusion, place the work origin at the lower left corner. Fasten the stock to sacrificial material to keep it stable during machining.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.5058309" href="assets/guide/plate-layout.webp" aria-label="Enlarge image — Pair of rocker side plates in Fusion">
+                    <img loading="lazy" decoding="async" src="assets/guide/plate-layout.webp" width="1033" height="686" alt="Pair of rocker side plates in Fusion">
+                  </a>
+                  <figcaption>Pair of rocker side plates in Fusion</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.3328256" href="assets/guide/plate-fixture.webp" aria-label="Enlarge image — Aluminum stock secured on the mill">
+                    <img loading="lazy" decoding="async" src="assets/guide/plate-fixture.webp" width="1750" height="1313" alt="Aluminum stock secured on the mill">
+                  </a>
+                  <figcaption>Aluminum stock secured on the mill</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Bore the holes</h4>
+                <p>Use a ⅛ in four-flute flat end mill for the first boring operation. Switch to a ¼ in four-flute flat end mill for the rocker axle through-hole.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.3019355" href="assets/guide/plate-bores.webp" aria-label="Enlarge image — Bore locations on both plates">
+                    <img loading="lazy" decoding="async" src="assets/guide/plate-bores.webp" width="1009" height="775" alt="Bore locations on both plates">
+                  </a>
+                  <figcaption>Bore locations on both plates</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Contour the plates</h4>
+                <p>Use a ⅛ in four-flute flat end mill for the first contour and include tabs. Use the same tool for the second contour to separate the profiles from the stock.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 1.3006645" href="assets/guide/plate-contour.webp" aria-label="Enlarge image — Initial contour around the plates">
+                    <img loading="lazy" decoding="async" src="assets/guide/plate-contour.webp" width="783" height="602" alt="Initial contour around the plates">
+                  </a>
+                  <figcaption>Initial contour around the plates</figcaption>
+                </figure>
+                <figure>
+                  <a class="guide-image" style="--ratio: 0.8661800" href="assets/guide/plate-release.webp" aria-label="Enlarge image — Final contour along the plate edges">
+                    <img loading="lazy" decoding="async" src="assets/guide/plate-release.webp" width="712" height="822" alt="Final contour along the plate edges">
+                  </a>
+                  <figcaption>Final contour along the plate edges</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="instruction">
+                <h4>Simulate and finish</h4>
+                <p>Simulate all toolpaths and check for errors. Select the Tormach PathPilot post processor and save the output to the intended USB drive. After machining, cut the tabs with a band saw and file them down.</p>
+              </div>
+              <div class="illustrations">
+                <figure>
+                  <a class="guide-image" style="--ratio: 0.7497143" href="assets/guide/plate-finished.webp" aria-label="Enlarge image — Machined rocker side plates">
+                    <img loading="lazy" decoding="async" src="assets/guide/plate-finished.webp" width="1312" height="1750" alt="Machined rocker side plates">
+                  </a>
+                  <figcaption>Machined rocker side plates</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+        </section>
+        <dialog id="viewer" aria-labelledby="image-caption">
+          <div class="viewer-bar">
+            <button type="button" id="previous-photo" aria-label="Previous image">←</button>
+            <button type="button" id="next-photo" aria-label="Next image">→</button>
+            <span id="image-caption" aria-live="polite"></span>
+            <button type="button" id="close-photo" autofocus>Close</button>
+          </div>
+          <div class="viewer-body">
+            <button type="button" id="zoom-photo" aria-label="Zoom in"><img alt=""></button>
+          </div>
+        </dialog>
+        <footer class="footer"><span>DASL · Cable-laying rover</span><a href="#overview">Back to top <span aria-hidden="true">↑</span></a></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

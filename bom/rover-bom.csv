@@ -1,0 +1,22 @@
+Category,Part,Specification,Quantity,Tutorial page
+Hardware,2525 extrusion,800 mm,2,1
+Hardware,2525 extrusion,600 mm,2,1
+Hardware,2525 extrusion,560 mm,2,1
+Hardware,2525 extrusion,240 mm,2,1
+Hardware,2525 extrusion,620 mm,1,1
+Hardware,Aluminum rod,10 × 152 mm,4,1
+Hardware,Aluminum rod,10 × 136 mm,4,1
+Hardware,Aluminum rod,10 × 63 mm,4,1
+Hardware,Aluminum rod,20 × 150 mm,1,1
+Hardware,Aluminum rod,20 × 100 mm,2,1
+Electrical,Battery,12 V,1,1
+Electrical,Raspberry Pi,4B+,1,1
+Electrical,Teensy,4.1,1,1
+Electrical,IMU,BNO055,1,1
+Electrical,Cytron motor driver,MDD10A,4,1
+Electrical,JJGB37-520,12V111,4,1
+Electrical,JGB37-520,12V176,4,1
+Electrical,Dynamixel servo,XM430-W350-T,1,1
+CNC,Rocker side plate,6061 aluminum stock · 12 × 8 × 0.25 in,2,6
+CNC,Wheel carrier yoke leg,6061 aluminum stock · 12 × 8 × 0.25 in,8,6
+CNC,Wheel carrier yoke base,6061 aluminum stock · 380 mm W × 305 mm L × 0.25 in T,4,6
